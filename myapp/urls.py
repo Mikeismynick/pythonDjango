@@ -24,5 +24,7 @@ from . import views
 urlpatterns = [
     path("", views.index, name="index"),
     path("news/", views.news, name="news"),
-    path("api/getNews", views.getNews, name="getNews")
+    path("add-news/", views.addNewsPage, name="addNews"),
+    path("api/getNews", views.getNews, name="getNews"),
+    path("api/postNews", views.postNews, name="postNews")
 ]

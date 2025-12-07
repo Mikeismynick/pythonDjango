@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Send Text</title>
+</head>
+<body>
+
+  <h1>Send Text to Server</h1>
+
+  <input type="text" id="textInput" placeholder="Enter text">
+  <button id="sendBtn">Send</button>
+
+  <h3>Response:</h3>
+  <pre id="response"></pre>
+
+  <script>
+    document.getElementById("sendBtn").addEventListener("click", () => {
+      const text = document.getElementById("textInput").value;
+
+      fetch("../api/postNews", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ text })
+      })
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("response").textContent =
+            JSON.stringify(data, null, 2);
+        })
+        .catch(err => {
+          document.getElementById("response").textContent = err.toString();
+        });
+    });
+  </script>
+
+</body>
+</html>
