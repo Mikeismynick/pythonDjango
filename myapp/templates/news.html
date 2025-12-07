@@ -6,11 +6,21 @@
   </head>
   <body>
     <h1>News:</h1>
-    <ul id="news">
-        <li>First element</li>
-        <li>Second element</li>
-        <li>Third element</li>
-        <li>Fourth element</li>
-    </ul>
+    <ul id="news"></ul>
+
+    <script>
+      fetch("../api/getNews")
+        .then(response => response.json())
+        .then(data => {
+          const list = document.getElementById("news");
+
+          data.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item.text;
+            list.appendChild(li);
+          });
+        })
+        .catch(err => console.error(err));
+    </script>
   </body>
 </html>
