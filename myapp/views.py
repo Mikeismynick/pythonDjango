@@ -6,6 +6,9 @@ from django.views.decorators.csrf import csrf_exempt
 
 
 # Create your views here.
+data = [
+        {"text": "Hello world"}
+    ]
 
 def index(request):
     return render(request, "index.html")
@@ -17,11 +20,6 @@ def addNewsPage(request):
     return render(request, "add-news.html")
 
 def getNews(request):
-    data = [
-        {"text": "Hello world"},
-        {"text": "Hi there"},
-        {"text": "Greetings"},
-    ]
     return JsonResponse(data, safe=False)
 
 @csrf_exempt
@@ -44,6 +42,6 @@ def postNews(request):
     if not text:
         return JsonResponse({"error": "Missing field 'text'"}, status=400)
 
-    # Here you can save text to DB, or do something with it
+    data.append({"text": text})
 
     return JsonResponse({"message": "OK", "received": text}, status=200)
