@@ -1,0 +1,71 @@
+# ------------------------
+# PyCharm / IntelliJ
+# ------------------------
+.idea/
+*.iml
+
+# ------------------------
+# Python
+# ------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# ------------------------
+# Virtual Env
+# ------------------------
+venv/
+env/
+.venv/
+.env/
+
+# ------------------------
+# Distribution / packaging
+# ------------------------
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ------------------------
+# Logs
+# ------------------------
+*.log
+logs/
+
+# ------------------------
+# Django
+# ------------------------
+*.pot
+*.pyc
+db.sqlite3
+media/
+
+# If you're using collected static files
+staticfiles/
+
+# ------------------------
+# Flask/FastAPI
+# ------------------------
+instance/
+*.db
+
+# ------------------------
+# Env files
+# ------------------------
+.env
+*.env
+
+# ------------------------
+# Jupyter
+# ------------------------
+.ipynb_checkpoints/
+
+# ------------------------
+# OS Files
+# ------------------------
+.DS_Store
+Thumbs.db
