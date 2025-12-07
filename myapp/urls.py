@@ -22,5 +22,6 @@ from . import views
 # myapp
 
 urlpatterns = [
-    path("", views.index, name="index")
+    path("", views.index, name="index"),
+    path("news/", views.news, name="news")
 ]
